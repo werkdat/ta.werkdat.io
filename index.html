@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ta · Werkdat · binnenkort</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="stijl.css">
+<script src="thema.js"></script>
+</head>
+<body>
+<div class="blad">
+<header class="top">
+<span class="merk">Ta <span>van Werkdat</span></span>
+<details class="kies"><summary><span>Taal</span>Nederlands</summary><div><b>Nederlands</b><a href="en/index.html" lang="en-GB">English</a></div></details>
+<button type="button" id="thema">Licht / donker</button>
+</header>
+<main>
+<div class="opening">
+<div><h1>Eén code op de toonbank.</h1>
+<p class="lead">Voor wat je moet vastleggen en kunnen laten zien. Je klant scant de code en vult in op de eigen telefoon; jij hebt het vastgelegd, zonder papier en zonder overtypen.</p></div>
+<p class="ta"><strong>Ta-ta,</strong> papierwerk.</p>
+</div>
+<div class="slot">
+<section class="blok om">
+<p class="naam">Binnenkort</p>
+<h3>Deze site komt binnenkort online.</h3>
+<p>Wil je het nu al proberen in je eigen zaak? Mail me wat voor zaak je hebt. Testdraaien is gratis tot het eerste echte gebruik.</p>
+<p class="mail"><a href="mailto:hallo@werkdat.io">hallo@werkdat.io</a></p>
+</section>
+<section class="blok">
+<p class="naam">Al klant?</p>
+<h3>Inloggen.</h3>
+<form class="inlog" id="inlog">
+<label for="organisatie">Je organisatie</label>
+<div class="veld"><input id="organisatie" autocomplete="organization" autocapitalize="none" spellcheck="false" required pattern="[A-Za-z0-9\-]+" placeholder="uit je welkomstmail"><button type="submit">Verder →</button></div>
+<p class="klein">Elke organisatie heeft een eigen adres: beheer.<em>organisatie</em>.werkdat.io.</p>
+</form>
+</section>
+</div>
+</main>
+<footer><span>Ta · Werkdat</span><a href="mailto:hallo@werkdat.io">hallo@werkdat.io</a><a href="https://werkdat.io">werkdat.io</a></footer>
+</div>
+<script>
+document.getElementById("inlog").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var naam = document.getElementById("organisatie").value.trim().toLowerCase();
+  if (/^[a-z0-9-]+$/.test(naam)) location.href = "https://beheer." + naam + ".werkdat.io/";
+});
+</script>
+</body>
+</html>

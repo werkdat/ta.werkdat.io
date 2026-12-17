@@ -1,0 +1,107 @@
+/* Ta. Flexoki: papier bij licht, inkt bij donker. Vlakken in plaats van lijnen; kleur alleen per app. */
+:root { --papier: #FFFCF0; --vlak: #F2F0E5; --vlak2: #E6E4D9; --tekst: #100F0F; --zacht: #6F6E69;
+  --tiptopta: #A02F6F; --signta: #5E409D; --checkta: #24837B; --showta: #BC5215; --billta: #8E6B01; --op: #FFFCF0; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-thema=licht]) { --papier: #100F0F; --vlak: #1C1B1A; --vlak2: #282726; --tekst: #CECDC3; --zacht: #878580;
+  --tiptopta: #CE5D97; --signta: #A699D0; --checkta: #3AA99F; --showta: #DA702C; --billta: #D0A215; --op: #100F0F; color-scheme: dark; } }
+:root[data-thema=donker] { --papier: #100F0F; --vlak: #1C1B1A; --vlak2: #282726; --tekst: #CECDC3; --zacht: #878580;
+  --tiptopta: #CE5D97; --signta: #A699D0; --checkta: #3AA99F; --showta: #DA702C; --billta: #D0A215; --op: #100F0F; color-scheme: dark; }
+.tiptopta { --a: var(--tiptopta); } .signta { --a: var(--signta); } .checkta { --a: var(--checkta); } .showta { --a: var(--showta); } .billta { --a: var(--billta); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--tekst); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.blad { max-width: 62rem; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--tekst); outline-offset: 2px; }
+.top { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; margin-bottom: 3.5rem; font-size: .9rem; }
+.top .merk { font-weight: 700; font-size: 1.05rem; text-decoration: none; margin-right: auto; }
+.top .merk span { font-weight: 400; color: var(--zacht); }
+.kies { position: relative; }
+.kies summary { list-style: none; background: var(--vlak2); padding: .3rem .7rem; cursor: pointer; white-space: nowrap; }
+.kies summary::-webkit-details-marker { display: none; }
+.kies summary span { color: var(--zacht); margin-right: .35rem; }
+.kies[open] summary { background: var(--tekst); color: var(--papier); }
+.kies[open] summary span { color: inherit; opacity: .75; }
+.kies div { position: absolute; z-index: 2; top: 100%; left: 0; min-width: 100%; background: var(--vlak2); display: grid; }
+.kies a, .kies b { padding: .45rem .7rem; text-decoration: none; white-space: nowrap; font-weight: 400; }
+.kies b { font-weight: 700; }
+.kies a:hover { background: var(--vlak); }
+.top button { border: 0; border-radius: 0; background: var(--vlak2); color: inherit; font: inherit; padding: .3rem .7rem; cursor: pointer; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1.25rem; max-width: 18ch; }
+h2 { font-size: 1rem; margin: 3rem 0 .75rem; }
+h3 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 .35rem; letter-spacing: -0.01em; }
+p { margin: 0 0 .75rem; }
+.lead { font-size: 1.3rem; line-height: 1.45; max-width: 34rem; margin-bottom: 0; }
+.stil { color: var(--zacht); }
+.tegels { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: .5rem; }
+.tegels a { display: block; background: var(--vlak); padding: 1rem 1.1rem 1.1rem; text-decoration: none; }
+.tegels a:hover { background: var(--vlak2); }
+.tegels strong { display: block; font-size: 1.15rem; }
+.tegels span { display: block; color: var(--zacht); font-size: .9rem; line-height: 1.4; margin-top: .25rem; }
+.tegels .stip, .rij-apps i { display: inline-block; width: .7rem; height: .7rem; background: var(--a); margin-right: .25rem; }
+.rij-apps { display: block; margin-top: .6rem; }
+.apps a { border-top: .35rem solid var(--a); }
+.stappen { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: .5rem; list-style: none; margin: 0; padding: 0; counter-reset: stap; }
+.stappen li { background: var(--vlak); padding: 1rem 1.1rem; counter-increment: stap; }
+.stappen li::before { content: counter(stap); display: block; color: var(--zacht); font-size: .9rem; }
+.stappen strong { display: block; font-size: 1.15rem; }
+.vlak { background: var(--vlak); padding: 1rem 1.1rem; max-width: 40rem; }
+.vlak p:last-child { margin: 0; }
+.app { background: var(--vlak); border-top: .35rem solid var(--a); padding: 1.4rem 1.25rem 1.25rem; margin-top: .5rem; }
+.lead + .app { margin-top: 3rem; }
+.tussen + .app { margin-top: 0; }
+.regel { background: var(--tekst); color: var(--papier); padding: 1.4rem 1.25rem 1.25rem; margin-top: 3rem; }
+.regel .naam { font-size: .9rem; opacity: .75; margin: 0 0 .5rem; }
+.regel h3 { max-width: 30ch; }
+.regel ul { margin: 1rem 0; padding: 0; list-style: none; max-width: 38rem; }
+.regel li { padding: .5rem 0; }
+.regel li + li { border-top: 2px solid color-mix(in srgb, var(--papier) 25%, transparent); }
+.regel .bron { font-size: .85rem; opacity: .75; margin: 0; }
+.regel .wie { margin: 0 0 .5rem; max-width: 38rem; } .regel .wie span { display: block; font-size: .85rem; opacity: .75; }
+.regel .wie a { font-weight: 700; }
+.alle-regels .regel { margin-top: .5rem; } .alle-regels .regel:first-child { margin-top: 3rem; } .regel .wie + .bron { margin-top: 1rem; }
+.regel .noot { max-width: 38rem; margin: 0 0 1rem; padding-top: .75rem; border-top: 2px solid var(--papier); font-weight: 600; }
+.tegels .wet { color: var(--tekst); font-size: .8rem; font-weight: 600; margin-top: .6rem; }
+.tussen { margin-top: 2rem; }
+p.tussen { margin-top: .75rem; }
+.opening { display: grid; gap: 2.5rem 3rem; }
+.ta { margin: 0; font-size: clamp(1.6rem, 7vw, 2.2rem); line-height: 1.1; color: var(--zacht); }
+.ta strong { display: block; font-size: clamp(5rem, 27vw, 9rem); line-height: .9; letter-spacing: -0.04em; color: var(--tekst); }
+@media (min-width: 44rem) { .opening { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .ta strong { font-size: clamp(7rem, 14vw, 10rem); } }
+.app .naam { font-size: .9rem; color: var(--zacht); margin: 0 0 .5rem; }
+.app .naam a { color: var(--tekst); font-weight: 700; }
+.app ul { margin: 1rem 0 1.25rem; padding: 0; list-style: none; max-width: 36rem; }
+.app li { padding: .5rem 0; }
+.app li + li { border-top: 2px solid var(--papier); }
+.beeld { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: .5rem; align-items: start; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { color: var(--zacht); font-size: .85rem; margin-top: .35rem; }
+.blok { background: var(--vlak); padding: 1.6rem 1.25rem 1.5rem; margin-top: 4rem; }
+.blok.om { background: var(--tekst); color: var(--papier); }
+.blok .naam { font-size: .9rem; opacity: .75; margin: 0 0 .5rem; }
+.blok h3 { font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 13ch; margin-bottom: 1.25rem; }
+.blok ul { margin: 0; padding: 0; list-style: none; }
+.blok li { padding: .5rem 0; }
+.blok li + li { border-top: 2px solid var(--papier); }
+.blok p:last-child { margin: 0; }
+.mail { font-size: clamp(1.4rem, 6vw, 1.8rem); font-weight: 700; letter-spacing: -0.01em; margin-top: 1.25rem; overflow-wrap: anywhere; }
+.faq { margin: 0; max-width: 46rem; }
+.faq div { padding: .9rem 0 1rem; border-top: 2px solid var(--vlak2); }
+.faq dt { font-size: 1.15rem; font-weight: 700; }
+.faq dd { margin: .2rem 0 0; }
+@media (min-width: 44rem) { .faq div { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 1.5rem; } .faq dd { margin: 0; } }
+.meer { margin: 1.25rem 0 0; font-weight: 700; }
+.slot { display: grid; gap: .5rem; margin-top: 4rem; }
+.slot .blok { margin-top: 0; }
+@media (min-width: 44rem) { .slot { grid-template-columns: 1fr 1fr; } .blok { padding: 2rem 1.75rem; } }
+footer { margin-top: 4rem; color: var(--zacht); font-size: .9rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+@media (max-width: 36rem) { .beeld { grid-template-columns: 1fr; } .beeld figure:first-child { max-width: 15rem; } .top { margin-bottom: 2.25rem; gap: .5rem; }
+  .top .merk { flex-basis: 100%; } .top > a:not(.merk) { margin-right: .5rem; } .kies summary span { display: none; } }
+/* Binnenkort: het inlogveld */
+.inlog label { display: block; margin-bottom: .5rem; }
+.inlog .veld { display: flex; flex-wrap: wrap; gap: .5rem; }
+.inlog input, .inlog button { font: inherit; color: inherit; border-radius: 0; padding: .55rem .75rem; }
+.inlog input { flex: 1 1 12rem; min-width: 0; border: 2px solid var(--zacht); background: var(--papier); }
+.inlog button { border: 0; background: var(--tekst); color: var(--papier); font-weight: 700; cursor: pointer; }
+.inlog input:focus-visible { outline: 3px solid var(--tekst); outline-offset: 2px; }
+.inlog .klein { margin-top: .75rem; font-size: .9rem; color: var(--zacht); }
